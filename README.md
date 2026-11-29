@@ -1,8 +1,8 @@
-# CPF Toolbox
+# Common Provenance Model
 
 The reference implementation of the Common Provenance Model (CPM) from the ISO 23494 standard. Originally developed as part of a master's thesis ([available here](https://is.muni.cz/auth/th/sv0z0/)), it reflects the model's state as of Spring 2025 ([reference](https://zenodo.org/records/14526108)) and is implemented as an extension of the [ProvToolbox](https://github.com/lucmoreau/ProvToolbox) library.
 
-[![Pipeline](https://github.com/Common-Provenance-Framework/CPF-Toolbox/actions/workflows/maven.yml/badge.svg)](https://github.com/Common-Provenance-Framework/CPF-Toolbox/actions/workflows/maven.yml)
+[![Pipeline](https://github.com/Common-Provenance-Framework/Common-Provenance-Model/actions/workflows/maven.yml/badge.svg)](https://github.com/Common-Provenance-Framework/Common-Provenance-Model/actions/workflows/maven.yml)
 ![Coverage](https://img.shields.io/badge/coverage-88%25-brightgreen)
 ![License](https://img.shields.io/badge/license-Apache%202.0-blue)
 
@@ -12,16 +12,16 @@ The reference implementation of the Common Provenance Model (CPM) from the ISO 2
 
 | | Minimum version |
 |---|---|
-| Java | 23 |
+| Java | 21 |
 | Maven | 3.9 |
 
 ### Installation
 
-The CPF Toolbox is not published to Maven Central. Build it from source to install it into your local Maven repository:
+The Common Provenance Model is not published to Maven Central. Build it from source to install it into your local Maven repository:
 
 ```sh
-git clone https://github.com/Common-Provenance-Framework/CPF-Toolbox.git
-cd CPF-Toolbox
+git clone https://github.com/Common-Provenance-Framework/Common-Provenance-Model.git
+cd Common-Provenance-Model
 mvn install -DskipTests
 ```
 
@@ -35,7 +35,7 @@ After installation, add these dependencies to your `pom.xml`:
 <summary><b>📦 Maven dependencies (pom.xml)</b></summary>
 
 ```xml
-<!-- CPF Toolbox (installed locally by `mvn install`) -->
+<!-- Common Provenance Model (installed locally by `mvn install`) -->
 <dependency>
     <groupId>org.commonprovenanceframework.cpm</groupId>
     <artifactId>cpm-core</artifactId>
@@ -90,7 +90,7 @@ import org.openprovenance.prov.interop.InteropFramework;
 
 ## What This Toolbox Does
 
-The CPF Toolbox generates the **traversal information** part of a a finalized provenance component (FPC), which is technically realised as a PROV bundle with a restricted content. Traversal information is the standardized backbone that links FPCs across organizations — it contains the main activity, backward and forward connectors, and sender/receiver agents.
+The Common Provenance Model generates the **traversal information** part of a a finalized provenance component (FPC), which is technically realised as a PROV bundle with a restricted content. Traversal information is the standardized backbone that links FPCs across organizations — it contains the main activity, backward and forward connectors, and sender/receiver agents.
 
 The toolbox does **not** generate the domain-specific part. Domain-specific provenance covering the details of the main activity is added separately after the traversal information is built.
 
@@ -120,7 +120,7 @@ The arrows between the two parts represent `specializationOf` relations — they
 
 ## Workflow
 
-Building an FPC is a three-step process. Steps 2 and 3 use the ProvToolBox API directly — the CPF Toolbox is only involved in Step 1.
+Building an FPC is a three-step process. Steps 2 and 3 use the ProvToolBox API directly — the Common Provenance Model is only involved in Step 1.
 
 **Step 1 — Generate the traversal information.** Write a JSON template describing the main activity, connectors, and agents. Feed it to `TraversalInformationDeserializer`, which produces a ProvToolBox `Document` containing a PROV bundle with the traversal information.
 
@@ -716,7 +716,7 @@ The correct template from the realistic example above produces a clean backbone 
 
 Step 1 produces a traversal information — connectors, main activity, agents, and the relations between them. Step 2 adds the details of the main activity and how the outputs of the activity were produced.
 
-This step uses the ProvToolBox directly. The CPF Toolbox is not used.
+This step uses the ProvToolBox directly. The Common Provenance Model is not used.
 
 ### What to add
 
@@ -1006,7 +1006,7 @@ The bundle now contains both parts:
 
 ## FAQ and Common Errors
 
-The CPF Toolbox generates traversal information only. It does not process, validate, or produce domain-specific content. This is by design.
+The Common Provenance Model generates traversal information only. It does not process, validate, or produce domain-specific content. This is by design.
 
 ### Errors
 
@@ -1033,7 +1033,7 @@ These produce output without any error, but the output is structurally wrong. Th
 ### Common questions
 
 **Q: How do I add devices, protocols, or real sample entities using the toolbox?**
-The CPF Toolbox generates traversal information only. Domain-specific content is not supported by design.
+The Common Provenance Model generates traversal information only. Domain-specific content is not supported by design.
 
 **Q: My devices ended up typed as `cpm:id` — why?**
 You put them in `identifierEntities`. That field is reserved for external identifiers (accession numbers, sample IDs). The toolbox mapped them exactly as instructed.

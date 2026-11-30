@@ -9,7 +9,7 @@
 
     <name>Common Provenance Model - Reference Implementation</name>
     <description>Reference implementation of the Common Provenance Model (CPM) from the ISO 23494 standard, built as an extension of ProvToolbox.</description>
-    <url>https://github.com/Common-Provenance-Framework/CPF-Toolbox</url>
+    <url>https://github.com/Common-Provenance-Framework/Common-Provenance-Model</url>
 
     <licenses>
         <license>
@@ -22,9 +22,9 @@
     <scm child.scm.connection.inherit.append.path="false"
          child.scm.developerConnection.inherit.append.path="false"
          child.scm.url.inherit.append.path="false">
-        <connection>scm:git:https://github.com/Common-Provenance-Framework/CPF-Toolbox.git</connection>
-        <developerConnection>scm:git:ssh://git@github.com/Common-Provenance-Framework/CPF-Toolbox.git</developerConnection>
-        <url>https://github.com/Common-Provenance-Framework/CPF-Toolbox</url>
+        <connection>scm:git:https://github.com/Common-Provenance-Framework/Common-Provenance-Model.git</connection>
+        <developerConnection>scm:git:ssh://git@github.com/Common-Provenance-Framework/Common-Provenance-Model.git</developerConnection>
+        <url>https://github.com/Common-Provenance-Framework/Common-Provenance-Model</url>
     </scm>
 
     <organization>

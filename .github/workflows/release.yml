@@ -10,6 +10,9 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
+    # Holds the signing key, passphrase and Central token; only accepts release* tags
+    # and waits for a reviewer to approve the run.
+    environment: maven-central
 
     steps:
       - uses: actions/checkout@v7
@@ -27,9 +30,8 @@ jobs:
       - name: Check release tag matches project version
         run: |
           VERSION=$(mvn -B -q help:evaluate -Dexpression=project.version -DforceStdout)
-          TAG="${GITHUB_REF_NAME#v}"
-          if [ "$VERSION" != "$TAG" ]; then
-            echo "::error::Release tag '$GITHUB_REF_NAME' does not match project version '$VERSION'"
+          if [ "$GITHUB_REF_NAME" != "release-$VERSION" ]; then
+            echo "::error::Release tag '$GITHUB_REF_NAME' must be 'release-$VERSION' (project version $VERSION)"
             exit 1
           fi
 
